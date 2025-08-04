@@ -1,0 +1,66 @@
+version: '3.8'
+
+services:
+  # MySQL数据库
+  mysql:
+    image: mysql:8.0
+    container_name: smart-property-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: password
+      MYSQL_DATABASE: smart_property
+      MYSQL_USER: smart_property
+      MYSQL_PASSWORD: smart_property_password
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./scripts/init.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - smart-property-network
+    command: --default-authentication-plugin=mysql_native_password
+
+  # Redis缓存 (可选)
+  redis:
+    image: redis:7-alpine
+    container_name: smart-property-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - smart-property-network
+    command: redis-server --appendonly yes
+
+  # 应用服务 (开发时可选)
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: smart-property-app
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    depends_on:
+      - mysql
+      - redis
+    environment:
+      - GIN_MODE=release
+    volumes:
+      - ./config:/app/config
+      - ./logs:/app/logs
+    networks:
+      - smart-property-network
+
+# 数据卷
+volumes:
+  mysql_data:
+    driver: local
+  redis_data:
+    driver: local
+
+# 网络
+networks:
+  smart-property-network:
+    driver: bridge

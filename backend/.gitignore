@@ -1,0 +1,55 @@
+# 忽略编译产物
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# 忽略测试文件
+*.test
+
+# 忽略输出目录
+/bin/
+/build/
+
+# 忽略依赖目录
+/vendor/
+
+# 忽略日志文件
+/logs/
+*.log
+
+# 忽略临时文件
+*.tmp
+*.temp
+
+# 忽略IDE文件
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# 忽略系统文件
+.DS_Store
+Thumbs.db
+
+# 忽略环境变量文件
+.env
+.env.local
+.env.*.local
+
+# 忽略配置文件中的敏感信息
+config/config.local.yaml
+config/config.prod.yaml
+
+# 忽略数据库文件
+*.db
+*.sqlite
+*.sqlite3
+
+# 忽略Node.js相关文件(如果有前端)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
